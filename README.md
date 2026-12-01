@@ -1,4 +1,4 @@
-# CS-26 Advent Calendar: 17 Days of Winter Wonder
+# CS-26 Advent Calendar: 17 Days of Winter Caring
 
 A festive, inclusive holiday advent calendar. From **Dec 2 to Dec 18, 2026**, a new door unlocks every day at **12:01 AM US Eastern**. Shoppers open a door, see the product, and click **Shop now** to go straight to it on Shopify. Past doors stay open and shoppable.
 

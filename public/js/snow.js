@@ -6,15 +6,16 @@
   let w = 0, h = 0, flakes = [], running = true;
 
   const make = (anywhere) => {
-    const r = Math.random() * 2.2 + 0.6;
+    const r = Math.random() * 2 + 1;
     return {
       x: Math.random() * w,
       y: anywhere ? Math.random() * h : -6,
       r,
-      vy: r * 0.32 + 0.22,
+      // Slow, drifting fall: bigger flakes fall a little faster, like real snow.
+      vy: r * 0.08 + 0.12,
       sway: Math.random() * Math.PI * 2,
-      swaySpeed: 0.004 + Math.random() * 0.01,
-      o: 0.35 + Math.random() * 0.5,
+      swaySpeed: 0.002 + Math.random() * 0.004,
+      o: 0.4 + Math.random() * 0.45,
     };
   };
 
@@ -25,7 +26,8 @@
     canvas.width = w * dpr;
     canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const target = Math.round(Math.min(150, (w * h) / 9000));
+    // A light dusting: roughly a third as many flakes as before.
+    const target = Math.round(Math.min(55, (w * h) / 26000));
     while (flakes.length < target) flakes.push(make(true));
     if (flakes.length > target) flakes.length = target;
   };
@@ -36,7 +38,7 @@
     for (const f of flakes) {
       f.sway += f.swaySpeed;
       f.y += f.vy;
-      f.x += Math.sin(f.sway) * 0.35;
+      f.x += Math.sin(f.sway) * 0.25;
       if (f.y > h + 6) Object.assign(f, make(false));
       ctx.beginPath();
       ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
