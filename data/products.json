@@ -67,7 +67,7 @@
       "title": "WCSI ABC Spiral Journal",
       "blurb": "A lined spiral journal with three laminated Caritas ABC inserts.",
       "price": "$38.99",
-      "image": "https://cdn.shopify.com/s/files/1/0685/2024/7612/files/WCSIABCJournalFrontCover.png?v=1784229874",
+      "image": "images/journal.png",
       "shopifyUrl": "https://thecaringstore.org/products/wcsi-abc-spiral-journal"
     },
     {
@@ -99,7 +99,7 @@
       "title": "WCSI Soy Wax Glass Candle",
       "blurb": "A fragrance-free soy candle in a glass jar, handcrafted for WCSI.",
       "price": "$20.00",
-      "image": "https://cdn.shopify.com/s/files/1/0685/2024/7612/files/WCSIcandle.png?v=1685569303",
+      "image": "images/candle.png",
       "shopifyUrl": "https://thecaringstore.org/products/wcsi-candle"
     },
     {
@@ -107,7 +107,7 @@
       "title": "Lotus Pearl Pendant",
       "blurb": "A silver lotus bead cage holding a pink pearl, on an 18-inch chain.",
       "price": "$40.00",
-      "image": "https://cdn.shopify.com/s/files/1/0685/2024/7612/products/Lotus-Bead-Cage.png?v=1690391747",
+      "image": "images/pendant.png",
       "shopifyUrl": "https://thecaringstore.org/products/lotus-pearl-pendant"
     },
     {
@@ -139,7 +139,7 @@
       "title": "Mala Beads",
       "blurb": "108 beads for meditation and mantras, worn as a necklace or wrapped as a bracelet.",
       "price": "From $40.00",
-      "image": "https://cdn.shopify.com/s/files/1/0685/2024/7612/products/RoseQuartz_50454c62-8b47-4062-93d2-27d9ae0e4c72.jpg?v=1775052381",
+      "image": "images/mala-beads.jpg",
       "shopifyUrl": "https://thecaringstore.org/products/mala-beads"
     }
   ]
