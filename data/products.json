@@ -1,0 +1,146 @@
+{
+  "storeName": "Your Store",
+  "campaign": "advent2026",
+  "startDate": "2026-12-02",
+  "unlockTime": "00:01",
+  "utcOffsetHours": -5,
+  "signupUrl": "",
+  "products": [
+    {
+      "day": 1,
+      "title": "Day 1 Surprise",
+      "blurb": "Replace this with a one-line description of the product.",
+      "price": "$00.00",
+      "image": "",
+      "shopifyUrl": "https://your-store.myshopify.com/products/day-1-product"
+    },
+    {
+      "day": 2,
+      "title": "Day 2 Surprise",
+      "blurb": "Replace this with a one-line description of the product.",
+      "price": "$00.00",
+      "image": "",
+      "shopifyUrl": "https://your-store.myshopify.com/products/day-2-product"
+    },
+    {
+      "day": 3,
+      "title": "Day 3 Surprise",
+      "blurb": "Replace this with a one-line description of the product.",
+      "price": "$00.00",
+      "image": "",
+      "shopifyUrl": "https://your-store.myshopify.com/products/day-3-product"
+    },
+    {
+      "day": 4,
+      "title": "Day 4 Surprise",
+      "blurb": "Replace this with a one-line description of the product.",
+      "price": "$00.00",
+      "image": "",
+      "shopifyUrl": "https://your-store.myshopify.com/products/day-4-product"
+    },
+    {
+      "day": 5,
+      "title": "Day 5 Surprise",
+      "blurb": "Replace this with a one-line description of the product.",
+      "price": "$00.00",
+      "image": "",
+      "shopifyUrl": "https://your-store.myshopify.com/products/day-5-product"
+    },
+    {
+      "day": 6,
+      "title": "Day 6 Surprise",
+      "blurb": "Replace this with a one-line description of the product.",
+      "price": "$00.00",
+      "image": "",
+      "shopifyUrl": "https://your-store.myshopify.com/products/day-6-product"
+    },
+    {
+      "day": 7,
+      "title": "Day 7 Surprise",
+      "blurb": "Replace this with a one-line description of the product.",
+      "price": "$00.00",
+      "image": "",
+      "shopifyUrl": "https://your-store.myshopify.com/products/day-7-product"
+    },
+    {
+      "day": 8,
+      "title": "Day 8 Surprise",
+      "blurb": "Replace this with a one-line description of the product.",
+      "price": "$00.00",
+      "image": "",
+      "shopifyUrl": "https://your-store.myshopify.com/products/day-8-product"
+    },
+    {
+      "day": 9,
+      "title": "Day 9 Surprise",
+      "blurb": "Replace this with a one-line description of the product.",
+      "price": "$00.00",
+      "image": "",
+      "shopifyUrl": "https://your-store.myshopify.com/products/day-9-product"
+    },
+    {
+      "day": 10,
+      "title": "Day 10 Surprise",
+      "blurb": "Replace this with a one-line description of the product.",
+      "price": "$00.00",
+      "image": "",
+      "shopifyUrl": "https://your-store.myshopify.com/products/day-10-product"
+    },
+    {
+      "day": 11,
+      "title": "Day 11 Surprise",
+      "blurb": "Replace this with a one-line description of the product.",
+      "price": "$00.00",
+      "image": "",
+      "shopifyUrl": "https://your-store.myshopify.com/products/day-11-product"
+    },
+    {
+      "day": 12,
+      "title": "Day 12 Surprise",
+      "blurb": "Replace this with a one-line description of the product.",
+      "price": "$00.00",
+      "image": "",
+      "shopifyUrl": "https://your-store.myshopify.com/products/day-12-product"
+    },
+    {
+      "day": 13,
+      "title": "Day 13 Surprise",
+      "blurb": "Replace this with a one-line description of the product.",
+      "price": "$00.00",
+      "image": "",
+      "shopifyUrl": "https://your-store.myshopify.com/products/day-13-product"
+    },
+    {
+      "day": 14,
+      "title": "Day 14 Surprise",
+      "blurb": "Replace this with a one-line description of the product.",
+      "price": "$00.00",
+      "image": "",
+      "shopifyUrl": "https://your-store.myshopify.com/products/day-14-product"
+    },
+    {
+      "day": 15,
+      "title": "Day 15 Surprise",
+      "blurb": "Replace this with a one-line description of the product.",
+      "price": "$00.00",
+      "image": "",
+      "shopifyUrl": "https://your-store.myshopify.com/products/day-15-product"
+    },
+    {
+      "day": 16,
+      "title": "Day 16 Surprise",
+      "blurb": "Replace this with a one-line description of the product.",
+      "price": "$00.00",
+      "image": "",
+      "shopifyUrl": "https://your-store.myshopify.com/products/day-16-product"
+    },
+    {
+      "day": 17,
+      "title": "Day 17 Surprise",
+      "blurb": "Replace this with a one-line description of the product.",
+      "price": "$00.00",
+      "image": "",
+      "shopifyUrl": "https://your-store.myshopify.com/products/day-17-product"
+    }
+  ]
+}
