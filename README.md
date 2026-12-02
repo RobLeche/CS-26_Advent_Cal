@@ -66,6 +66,29 @@ Then open http://localhost:8888. On this computer the preview word is `dev`, e.g
 
 ---
 
+## Adding your logos
+
+Put logo files in **`public/brand/`**:
+
+- `public/brand/store-logo.png` (or `.svg`): the store logo
+- `public/brand/company-logo.png` (or `.svg`): the Watson Caring Science Institute logo
+
+Best format: **SVG**, or a **PNG with a transparent background**, at least 600 px wide. Logos with a white box behind them look out of place on the night sky.
+
+Ways to add them:
+- **On GitHub:** open the repo → `public` → `brand` → **Add file → Upload files** → drag the logos in → **Commit changes**.
+- **On this computer:** drop them into the `public/brand` folder in this project and ask Claude to place them.
+
+Then ask Claude where they should appear (for example, the top of the page above the headline, and the footer).
+
+---
+
+## Time-of-day sky
+
+The background scene follows the clock in US Eastern time: sunrise 6–9 AM, bright day 9 AM–4 PM, sunset 4–7 PM, night with moon and stars 7 PM–6 AM. To preview a look, add `?sky=dawn`, `?sky=day`, `?sky=dusk` or `?sky=night` to the address.
+
+---
+
 ## What's in here
 
 | Path | What it does |
@@ -76,6 +99,8 @@ Then open http://localhost:8888. On this computer the preview word is `dev`, e.g
 | `public/styles.css` | Winter theme, gift-box doors, phone layout |
 | `public/js/app.js` | Doors, countdown, product window, sharing, progress |
 | `public/js/snow.js` | Background snowfall (off for visitors who prefer reduced motion) |
+| `public/js/scene.js` | Picks the sky (dawn, day, dusk, night) from US Eastern time |
+| `public/brand/` | Your logo files |
 | `netlify.toml` | Netlify settings |
 | `scripts/dev.js` | Local preview server |
 | `PLAN.md` | The original plan |

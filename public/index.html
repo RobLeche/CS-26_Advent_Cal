@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-sky="night">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,14 +8,93 @@
   <meta property="og:title" content="17 Days of Winter Caring">
   <meta property="og:description" content="One gift for nurses and caregivers opens each day at 12:01 AM ET, December 2 to 18.">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#0c0d1a">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23d98aa1'/%3E%3Cpath d='M32 16c5 6 6 12 0 22-6-10-5-16 0-22zM18 26c7 1 11 5 13 13-8-1-12-5-13-13zM46 26c-7 1-11 5-13 13 8-1 12-5 13-13z' fill='%233a1424'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#261e64">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23d28ee8'/%3E%3Cpath d='M32 16c5 6 6 12 0 22-6-10-5-16 0-22zM18 26c7 1 11 5 13 13-8-1-12-5-13-13zM46 26c-7 1-11 5-13 13 8-1 12-5 13-13z' fill='%23261e64'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="js/scene.js"></script>
 </head>
 <body>
+  <div class="scene" aria-hidden="true">
+    <div class="sky sky-dawn"></div>
+    <div class="sky sky-day"></div>
+    <div class="sky sky-dusk"></div>
+    <div class="sky sky-night"></div>
+    <svg class="landscape" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <symbol id="pine" viewBox="-32 -104 64 104" overflow="visible">
+          <rect x="-4" y="-12" width="8" height="12" class="trunk"/>
+          <path d="M0 -102 L-18 -64 L18 -64 Z M0 -82 L-25 -40 L25 -40 Z M0 -60 L-31 -12 L31 -12 Z" class="tree"/>
+          <path d="M0 -102 L-7 -88 L7 -88 Z M-25 -40 L-14 -46 L-4 -40 Z M4 -40 L14 -46 L25 -40 Z" class="tree-snow"/>
+        </symbol>
+        <radialGradient id="orb-glow">
+          <stop offset="0" stop-color="currentColor" stop-opacity="0.45"/>
+          <stop offset="1" stop-color="currentColor" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <g class="stars">
+        <circle cx="80" cy="60" r="1.6"/><circle cx="210" cy="140" r="1.2"/><circle cx="330" cy="40" r="1.8"/>
+        <circle cx="460" cy="110" r="1.1"/><circle cx="590" cy="70" r="1.5"/><circle cx="720" cy="160" r="1.2"/>
+        <circle cx="850" cy="50" r="1.7"/><circle cx="980" cy="120" r="1.1"/><circle cx="1260" cy="80" r="1.6"/>
+        <circle cx="1380" cy="150" r="1.2"/><circle cx="140" cy="240" r="1"/><circle cx="640" cy="250" r="1.1"/>
+        <circle cx="900" cy="230" r="1"/><circle cx="1330" cy="260" r="1.3"/><circle cx="40" cy="330" r="1"/>
+        <circle cx="520" cy="320" r="1.2"/><circle cx="760" cy="300" r="1"/><circle cx="1180" cy="330" r="1.1"/>
+      </g>
+
+      <g class="orb">
+        <circle r="120" fill="url(#orb-glow)"/>
+        <circle r="38" class="orb-disc"/>
+      </g>
+
+      <g class="santa">
+        <g class="santa-bob">
+          <path class="silhouette" d="M0 22 Q 8 38 38 38 L 70 38 Q 80 38 82 28 L 74 28 Q 72 32 66 32 L 46 32 L 46 12 L 34 12 Q 26 22 0 22 Z M -4 42 L 86 42 Q 92 42 92 36 L 96 36 Q 96 46 86 46 L -4 46 Z"/>
+          <circle class="silhouette" cx="40" cy="2" r="7"/>
+          <path class="silhouette" d="M33 4 L47 4 L50 20 L30 20 Z"/>
+          <path class="rein" d="M50 12 L 118 18 M50 14 L 168 18"/>
+          <g class="silhouette">
+            <ellipse cx="128" cy="22" rx="15" ry="7"/><circle cx="145" cy="14" r="5"/>
+            <path d="M118 26 L112 40 M124 27 L122 40 M134 27 L138 40 M140 26 L148 38 M146 10 L150 0 L154 4 M146 10 L142 2"/>
+            <ellipse cx="178" cy="20" rx="15" ry="7"/><circle cx="195" cy="12" r="5"/>
+            <path d="M168 24 L162 38 M174 25 L172 38 M184 25 L188 38 M190 24 L198 36 M196 8 L200 -2 L204 2 M196 8 L192 0"/>
+          </g>
+        </g>
+      </g>
+
+      <path class="mountains" d="M0 640 L120 470 L200 540 L330 380 L450 520 L560 430 L700 560 L820 400 L960 530 L1060 450 L1190 560 L1300 420 L1440 520 L1440 900 L0 900 Z"/>
+      <path class="caps" d="M120 470 L99 500 L112 494 L124 504 L138 492 L154 500 Z M330 380 L297 420 L312 414 L326 426 L340 413 L352 424 L364 420 Z M560 430 L526 458 L540 452 L554 462 L570 450 L590 458 Z M820 400 L790 440 L804 432 L818 446 L834 432 L848 444 L863 440 Z M1300 420 L1272 456 L1286 450 L1300 462 L1316 448 L1332 458 L1350 456 Z"/>
+
+      <path class="hills" d="M0 700 C 180 630 360 640 520 680 C 680 720 820 650 1000 640 C 1180 630 1320 680 1440 660 L1440 900 L0 900 Z"/>
+      <use href="#pine" x="90" y="672" width="56" height="92" transform="translate(-28 -92)"/>
+      <use href="#pine" x="150" y="664" width="68" height="110" transform="translate(-34 -110)"/>
+      <use href="#pine" x="610" y="700" width="60" height="98" transform="translate(-30 -98)"/>
+      <use href="#pine" x="664" y="706" width="46" height="76" transform="translate(-23 -76)"/>
+      <use href="#pine" x="1080" y="642" width="72" height="118" transform="translate(-36 -118)"/>
+      <use href="#pine" x="1140" y="648" width="52" height="86" transform="translate(-26 -86)"/>
+      <use href="#pine" x="1380" y="664" width="60" height="98" transform="translate(-30 -98)"/>
+
+      <path class="ground" d="M0 790 C 240 730 480 760 700 790 C 920 820 1160 740 1440 760 L1440 900 L0 900 Z"/>
+      <use href="#pine" x="300" y="766" width="84" height="138" transform="translate(-42 -138)"/>
+      <use href="#pine" x="1250" y="762" width="90" height="148" transform="translate(-45 -148)"/>
+
+      <g class="snowman" transform="translate(470 782)">
+        <ellipse cx="0" cy="0" rx="40" ry="6" class="snowman-shadow"/>
+        <circle cx="0" cy="-34" r="34" class="snowman-body"/>
+        <circle cx="0" cy="-88" r="24" class="snowman-body"/>
+        <circle cx="0" cy="-126" r="17" class="snowman-body"/>
+        <path d="M-20 -101 Q 0 -94 20 -101 L 20 -95 Q 0 -88 -20 -95 Z M10 -97 L 18 -76 L 11 -75 L 6 -95 Z" class="scarf"/>
+        <path d="M-15 -140 L15 -140 L15 -144 L-15 -144 Z M-10 -144 L10 -144 L10 -164 L-10 -164 Z" class="hat"/>
+        <circle cx="-6" cy="-130" r="2.2" class="coal"/><circle cx="6" cy="-130" r="2.2" class="coal"/>
+        <path d="M0 -125 L14 -122 L0 -120 Z" class="carrot"/>
+        <circle cx="0" cy="-92" r="2.4" class="coal"/><circle cx="0" cy="-80" r="2.4" class="coal"/><circle cx="0" cy="-44" r="2.6" class="coal"/>
+        <path d="M-22 -92 L-52 -112 M-44 -107 L-50 -120 M22 -92 L54 -108 M46 -104 L54 -118" class="arm"/>
+      </g>
+    </svg>
+  </div>
+
   <canvas id="snow" aria-hidden="true"></canvas>
 
   <div class="lights" aria-hidden="true"></div>
@@ -27,7 +106,7 @@
       <p class="lede">One gift for nurses and caregivers opens each day at 12:01&nbsp;AM&nbsp;ET, December&nbsp;2 to 18. Once a door opens, it stays open.</p>
     </div>
 
-    <div class="status">
+    <div class="status glass">
       <div class="countdown" id="countdown" aria-live="polite">
         <p class="countdown-label" id="countdown-label">Next door opens in</p>
         <div class="countdown-units">
@@ -57,12 +136,9 @@
     <p class="signup" id="signup" hidden>
       Never miss a door: <a id="signup-link" href="#" target="_blank" rel="noopener">get a daily reminder</a>
     </p>
-    <p class="sign-off">Happy Holidays from <span id="store-name">the Watson Caring Science Team</span>!</p>
+    <p class="sign-off glass">Happy Holidays from <span id="store-name">the Watson Caring Science Team</span>!</p>
   </footer>
 
-  <svg class="treeline" aria-hidden="true" viewBox="0 0 1200 120" preserveAspectRatio="none">
-    <path d="M0 120 V92 L30 60 L60 92 L80 70 L105 40 L130 70 L150 92 L175 66 L200 92 L230 54 L265 28 L300 54 L330 92 L355 72 L380 92 L410 58 L440 92 L470 64 L500 34 L530 64 L560 92 L590 76 L615 92 L650 50 L685 22 L720 50 L755 92 L785 70 L815 92 L845 62 L875 92 L905 56 L935 30 L965 56 L995 92 L1025 72 L1050 92 L1080 52 L1110 26 L1140 52 L1170 92 L1200 78 V120 Z"/>
-  </svg>
 
   <dialog class="modal" id="modal" aria-labelledby="modal-title">
     <form method="dialog" class="modal-close-form">

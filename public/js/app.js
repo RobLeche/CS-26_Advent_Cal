@@ -3,7 +3,7 @@
 (() => {
   const STORAGE_KEY = "advent2026-opened";
   // Muted, warm bulbs that sit inside the indigo palette
-  const LIGHT_COLORS = ["#e8c98a", "#d98aa1", "#9fb8a0", "#a9b6d8", "#efe6d4"];
+  const LIGHT_COLORS = ["#d28ee8", "#fff4fc", "#8f74ff", "#f5c7e4", "#4720e4"];
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = (id) => document.getElementById(id);
 
@@ -302,7 +302,7 @@
     const cx = r.left + r.width / 2;
     const cy = r.top + r.height / 2;
     // A few flecks of wax and snow as the seal breaks
-    const colors = ["#c96f8a", "#e3a0b4", "#eef0f5"];
+    const colors = ["#d28ee8", "#4720e4", "#fff4fc"];
     for (let i = 0; i < 10; i++) {
       const s = document.createElement("span");
       s.className = "sparkle";
