@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Winter Caring Advent Calendar</title>
-  <meta name="description" content="17 days of winter caring: a new holiday surprise unlocks every day at 12:01 AM ET, December 2–18.">
+  <meta name="description" content="17 days of winter caring from the Watson Caring Science Institute: one gift for nurses and caregivers opens each day at 12:01 AM ET, December 2 to 18.">
   <meta property="og:title" content="17 Days of Winter Caring">
-  <meta property="og:description" content="A new holiday surprise unlocks every day at 12:01 AM ET, Dec 2–18. Come open today's door!">
+  <meta property="og:description" content="One gift for nurses and caregivers opens each day at 12:01 AM ET, December 2 to 18.">
   <meta property="og:type" content="website">
-  <meta name="theme-color" content="#0b1530">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='22' width='52' height='38' rx='5' fill='%23c8a24a'/%3E%3Crect x='2' y='14' width='60' height='12' rx='4' fill='%23e0bf63'/%3E%3Crect x='28' y='14' width='8' height='46' fill='%230b1530'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#0c0d1a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='28' fill='%23d98aa1'/%3E%3Cpath d='M32 16c5 6 6 12 0 22-6-10-5-16 0-22zM18 26c7 1 11 5 13 13-8-1-12-5-13-13zM46 26c-7 1-11 5-13 13 8-1 12-5 13-13z' fill='%233a1424'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -21,31 +21,35 @@
   <div class="lights" aria-hidden="true"></div>
 
   <header class="hero">
-    <p class="eyebrow">Season's Greetings</p>
-    <h1>17 Days of <span>Winter Caring</span></h1>
-    <p class="lede">A new holiday surprise unlocks every day at <strong>12:01&nbsp;AM&nbsp;ET</strong>, December&nbsp;2–18. Open a door, find a gift, share the joy.</p>
+    <div class="hero-text">
+      <p class="eyebrow">Season's greetings from Watson Caring Science</p>
+      <h1>17 Days of Winter Caring</h1>
+      <p class="lede">One gift for nurses and caregivers opens each day at 12:01&nbsp;AM&nbsp;ET, December&nbsp;2 to 18. Once a door opens, it stays open.</p>
+    </div>
 
-    <div class="countdown" id="countdown" aria-live="polite">
-      <p class="countdown-label" id="countdown-label">Next door opens in</p>
-      <div class="countdown-units" id="countdown-units">
-        <div><span id="cd-d">--</span><small>days</small></div>
-        <div><span id="cd-h">--</span><small>hours</small></div>
-        <div><span id="cd-m">--</span><small>min</small></div>
-        <div><span id="cd-s">--</span><small>sec</small></div>
+    <div class="status">
+      <div class="countdown" id="countdown" aria-live="polite">
+        <p class="countdown-label" id="countdown-label">Next door opens in</p>
+        <div class="countdown-units">
+          <div class="unit" id="unit-d"><span id="cd-d">0</span><small>days</small></div>
+          <div class="unit"><span id="cd-h">00</span><small>hours</small></div>
+          <div class="unit"><span id="cd-m">00</span><small>min</small></div>
+          <div class="unit"><span id="cd-s">00</span><small>sec</small></div>
+        </div>
       </div>
-    </div>
 
-    <div class="progress" id="progress" hidden>
-      <p id="progress-text"></p>
-      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
-    </div>
+      <div class="progress" id="progress" hidden>
+        <p id="progress-text"></p>
+        <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
 
-    <p class="banner" id="banner" hidden></p>
+      <p class="banner" id="banner" hidden></p>
+    </div>
   </header>
 
   <main>
     <div class="grid" id="grid" aria-label="Advent calendar doors">
-      <p class="loading">Warming up the cocoa…</p>
+      <p class="loading">Loading the calendar</p>
     </div>
   </main>
 
@@ -53,7 +57,7 @@
     <p class="signup" id="signup" hidden>
       Never miss a door: <a id="signup-link" href="#" target="_blank" rel="noopener">get a daily reminder</a>
     </p>
-    <p><strong>Happy Holidays from <span id="store-name">the Watson Caring Science Team</span>!</strong></p>
+    <p class="sign-off">Happy Holidays from <span id="store-name">the Watson Caring Science Team</span>!</p>
   </footer>
 
   <svg class="treeline" aria-hidden="true" viewBox="0 0 1200 120" preserveAspectRatio="none">
@@ -62,7 +66,9 @@
 
   <dialog class="modal" id="modal" aria-labelledby="modal-title">
     <form method="dialog" class="modal-close-form">
-      <button class="modal-close" aria-label="Close">×</button>
+      <button class="modal-close" aria-label="Close">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
     </form>
     <div class="modal-media" id="modal-media"></div>
     <div class="modal-body">
@@ -72,7 +78,10 @@
       <p class="modal-price" id="modal-price"></p>
       <div class="modal-actions">
         <a class="btn btn-primary" id="modal-shop" href="#" target="_blank" rel="noopener">Shop now</a>
-        <button class="btn btn-ghost" id="modal-share" type="button">Share</button>
+        <button class="btn btn-secondary" id="modal-share" type="button">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>
+          Share
+        </button>
       </div>
     </div>
   </dialog>

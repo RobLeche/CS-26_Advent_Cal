@@ -2,8 +2,8 @@
 // opening, the countdown, the product window, sharing and progress.
 (() => {
   const STORAGE_KEY = "advent2026-opened";
-  const WRAPS = ["#a8324a", "#1f5b4a", "#2b4a8f", "#4b3a7a", "#8a6a2a", "#5b7398", "#7a2f5c", "#2f6b6b"];
-  const LIGHT_COLORS = ["#ffd56b", "#ff6b7d", "#6bd6a4", "#7ab8ff", "#fff3d6", "#c59bff"];
+  // Muted, warm bulbs that sit inside the indigo palette
+  const LIGHT_COLORS = ["#e8c98a", "#d98aa1", "#9fb8a0", "#a9b6d8", "#efe6d4"];
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = (id) => document.getElementById(id);
 
@@ -135,7 +135,6 @@
       btn.id = `day-${door.day}`;
       btn.dataset.day = door.day;
       btn.dataset.state = stateOf(door);
-      btn.style.setProperty("--wrap", WRAPS[(door.day - 1) % WRAPS.length]);
       if (door.day === data.totalDays) btn.classList.add("finale");
       if (door.day === today) btn.classList.add("is-today");
 
@@ -156,7 +155,7 @@
       num.textContent = door.day;
       const tag = document.createElement("span");
       tag.className = "door-tag";
-      tag.textContent = door.unlocked ? "Open me!" : shortDate(door.unlockAt);
+      tag.textContent = door.day === today ? "Today" : door.unlocked ? "Ready to open" : shortDate(door.unlockAt);
       front.append(num, tag);
 
       btn.append(inside, front);
@@ -179,7 +178,7 @@
     const seen = unlocked.filter((d) => opened.has(d.day)).length;
     box.hidden = false;
     $("progress-text").textContent = seen === unlocked.length
-      ? `You've opened all ${unlocked.length} door${unlocked.length > 1 ? "s" : ""} so far ✦`
+      ? `You've opened all ${unlocked.length} door${unlocked.length > 1 ? "s" : ""} so far`
       : `You've opened ${seen} of ${unlocked.length} door${unlocked.length > 1 ? "s" : ""} so far`;
     $("progress-fill").style.width = `${(seen / unlocked.length) * 100}%`;
   }
@@ -187,7 +186,7 @@
   function updateBanner() {
     const banner = $("banner");
     if (data.nextUnlock === null) {
-      banner.textContent = `All ${data.totalDays} doors are open! Thank you for celebrating with us, and happy holidays.`;
+      banner.textContent = `All ${data.totalDays} doors are open. Thank you for celebrating the season with us.`;
       banner.hidden = false;
     } else {
       banner.hidden = true;
@@ -212,6 +211,7 @@
     label.textContent = next && next.day === 1 ? "The first door opens in" : `Door ${next ? next.day : ""} opens in`;
     const p = parts(remaining);
     $("cd-d").textContent = p.d;
+    $("unit-d").hidden = p.d === 0;
     $("cd-h").textContent = String(p.h).padStart(2, "0");
     $("cd-m").textContent = String(p.m).padStart(2, "0");
     $("cd-s").textContent = String(p.s).padStart(2, "0");
@@ -230,7 +230,7 @@
       void btn.offsetWidth;
       btn.classList.add("wiggle");
       btn.addEventListener("animationend", () => btn.classList.remove("wiggle"), { once: true });
-      toast(`Door ${door.day} opens in ${humanWait(door.unlockAt - now())}. No peeking! ✦`);
+      toast(`Door ${door.day} opens in ${humanWait(door.unlockAt - now())}`);
       return;
     }
 
@@ -241,7 +241,7 @@
       btn.setAttribute("aria-label", `Day ${door.day}: ${door.title}`);
       sparkle(btn);
       updateProgress();
-      setTimeout(() => openModal(door), reducedMotion ? 0 : 700);
+      setTimeout(() => openModal(door), reducedMotion ? 0 : 560);
     } else {
       openModal(door);
     }
@@ -281,7 +281,7 @@
     }
     try {
       await navigator.clipboard.writeText(url);
-      toast("Link copied. Share the cheer!");
+      toast("Link copied");
     } catch {
       toast(url);
     }
@@ -301,19 +301,20 @@
     const r = el.getBoundingClientRect();
     const cx = r.left + r.width / 2;
     const cy = r.top + r.height / 2;
-    const colors = ["#e0bf63", "#fff3d6", "#ffffff", "#f3d98d"];
-    for (let i = 0; i < 18; i++) {
+    // A few flecks of wax and snow as the seal breaks
+    const colors = ["#c96f8a", "#e3a0b4", "#eef0f5"];
+    for (let i = 0; i < 10; i++) {
       const s = document.createElement("span");
       s.className = "sparkle";
-      const angle = (Math.PI * 2 * i) / 18 + Math.random() * 0.4;
-      const dist = 50 + Math.random() * 70;
+      const angle = (Math.PI * 2 * i) / 10 + Math.random() * 0.4;
+      const dist = 28 + Math.random() * 28;
       s.style.left = `${cx}px`;
       s.style.top = `${cy}px`;
       s.style.setProperty("--dx", `${Math.cos(angle) * dist}px`);
       s.style.setProperty("--dy", `${Math.sin(angle) * dist}px`);
       s.style.setProperty("--c", colors[i % colors.length]);
       layer.appendChild(s);
-      setTimeout(() => s.remove(), 950);
+      setTimeout(() => s.remove(), 650);
     }
   }
 
