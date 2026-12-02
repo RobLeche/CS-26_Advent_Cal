@@ -135,18 +135,16 @@ body {
 .carrot { fill: #f2a25c; }
 .arm { stroke: #5b3f2e; stroke-width: 3; stroke-linecap: round; fill: none; }
 
-/* Reindeer fly across the sky about once a minute, then rest off-screen.
-   They drift slightly upward and bob gently as they run. */
+/* Flying reindeer: js/reindeer.js moves them along a swooping path */
 .reindeer {
   position: absolute;
-  top: 9vh;
+  top: 0;
   left: 0;
-  width: clamp(240px, 30vw, 440px);
+  width: clamp(220px, 26vw, 400px);
   height: auto;
   opacity: 0;
-  transform: translateX(-110%);
-  animation: reindeer-flight 60s linear infinite;
-  animation-delay: 4s;
+  transform-origin: 60% 60%;
+  transition: opacity 400ms var(--ease);
   filter: drop-shadow(0 6px 14px rgba(13, 10, 46, 0.35));
   will-change: transform;
 }
@@ -154,13 +152,16 @@ body {
 :root[data-sky="dusk"] .reindeer {
   filter: drop-shadow(0 0 10px rgba(255, 244, 252, 0.35)) brightness(1.08);
 }
-@keyframes reindeer-flight {
-  0% { transform: translate(-110%, 6vh); opacity: 0; }
-  2% { opacity: 1; }
-  10% { transform: translate(30vw, 2vh) translateY(-6px); }
-  20% { transform: translate(70vw, -1vh); }
-  30% { transform: translate(110vw, -4vh); opacity: 1; }
-  31%, 100% { transform: translate(110vw, -4vh); opacity: 0; }
+.stardust {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow: 0 0 6px currentColor;
+  animation: stardust 1400ms ease-out forwards;
+}
+@keyframes stardust {
+  from { transform: translate(0, 0) scale(1); opacity: 1; }
+  to { transform: translate(var(--drift), var(--fall)) scale(0.2); opacity: 0; }
 }
 
 #snow {
