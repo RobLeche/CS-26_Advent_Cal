@@ -244,7 +244,13 @@ h1 {
   line-height: 1.04;
   letter-spacing: -0.02em;
   text-wrap: balance;
-  text-shadow: 0 2px 24px rgba(13, 10, 46, 0.35);
+  /* Warm gold foil so the title stands out against the violet sky */
+  color: #f3cf6b;
+  background: linear-gradient(180deg, #fff1bf 0%, #f6d77a 38%, #e3ac3f 72%, #f4d27a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 0 rgba(120, 72, 10, 0.35)) drop-shadow(0 6px 22px rgba(13, 10, 46, 0.45));
 }
 .lede {
   max-width: 34rem;
